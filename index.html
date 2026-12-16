@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROD Console</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0d1117;
+      color: #f0f6fc;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 540px;
+      width: 100%;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 16px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(248, 81, 73, 0.16);
+      color: #ff7b72;
+      border: 1px solid rgba(248, 81, 73, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.25; }
+    p { color: #8b949e; font-size: 16px; line-height: 1.5; margin: 10px 0; }
+    .bar-wrap {
+      height: 10px;
+      background: #21262d;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 22px;
+    }
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: #f85149;
+      transition: width 1.3s ease-in-out;
+    }
+    .hidden { display: none; }
+    .fine { font-size: 12.5px; color: #6e7681; margin-top: 22px; }
+    .btn {
+      margin-top: 18px;
+      background: #21262d;
+      color: #c9d1d9;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: #58a6ff; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="stage1">
+      <div class="badge">⚠️ EXECUTING</div>
+      <h1>Dropping Your Production Database...</h1>
+      <p>Deleting 450,000,000 rows without a backup...</p>
+      <div class="bar-wrap"><div class="bar" id="bar"></div></div>
+    </div>
+
+    <div id="stage2" class="hidden">
+      <div class="badge">🚨 You are now noted!</div>
+      <h1>Why did you actually click on anonymous link?!</h1>
+      <p>You have been officially captured by curiosity. 👀</p>
+      <p><strong>Relax — nothing was deleted and nothing was logged.</strong> Now close this tab and get back to work. 😄</p>
+      <button class="btn" onclick="runPrank()">Replay</button>
+      <div class="fine">Harmless office joke &bull; Zero tracking &bull; 100% static page</div>
+    </div>
+  </div>
+
+  <script>
+    function runPrank() {
+      const s1 = document.getElementById('stage1');
+      const s2 = document.getElementById('stage2');
+      const bar = document.getElementById('bar');
+      s2.classList.add('hidden');
+      s1.classList.remove('hidden');
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+      document.title = 'PROD Console';
+      setTimeout(() => {
+        bar.style.transition = 'width 1.3s ease-in-out';
+        bar.style.width = '99%';
+      }, 60);
+      setTimeout(() => {
+        s1.classList.add('hidden');
+        s2.classList.remove('hidden');
+        document.title = '🚨 You are now noted!';
+      }, 1500);
+    }
+    runPrank();
+  </script>
+</body>
+</html>
